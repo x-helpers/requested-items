@@ -18,7 +18,7 @@ Prefer to stay on GitHub? [Open an issue](https://github.com/x-helpers/requested
 Any field, any software. For example:
 
 - **Browser extensions:** "Add a word counter to every text box."
-- **Plugins:** "A Figma plugin that renames my layers by a pattern."
+- **Plugins:** "A WordPress plugin for create before/after images."
 - **Small apps:** "A phone app that reminds me which plant to water today."
 - **Scripts:** "Turn this folder of invoices into one spreadsheet."
 
