@@ -1,0 +1,28 @@
+name: Request a tool
+description: Tell us about an app, plugin or extension you need. We build small ones for free.
+labels: ["request"]
+body:
+  - type: input
+    id: kind
+    attributes:
+      label: What kind of tool is it?
+      placeholder: Browser extension, plugin, mobile app, script… or "not sure"
+    validations:
+      required: true
+  - type: input
+    id: works_with
+    attributes:
+      label: Which software or device should it work with?
+      placeholder: Chrome, Figma, WordPress, Excel, Android…
+  - type: textarea
+    id: description
+    attributes:
+      label: What should it do?
+      description: Describe it as if you were explaining it to a friend. Any language is fine.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you handle this today?
+      description: Optional. It helps us see what takes your time.

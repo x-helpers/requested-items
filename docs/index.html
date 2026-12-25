@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>x-helpers: request a small tool, get it free</title>
+<meta name="description" content="Tell us about the app, plugin or extension you need. If it isn't too complex, we build it and give it to you for free.">
+<meta property="og:title" content="Need a small tool? We'll build it for free.">
+<meta property="og:description" content="Apps, plugins and extensions made on request by x-helpers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://x-helpers.github.io/requested-items/">
+<meta name="theme-color" content="#0d2b35">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#request">Skip to the request form</a>
+
+<header class="top">
+  <a class="wordmark" href="#top" aria-label="x-helpers, back to top"><span>x</span>-helpers</a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="https://github.com/x-helpers/requested-items#readme">README</a>
+  </nav>
+  <a class="btn btn-donate" href="#donate"><img src="assets/githubsponsors.svg" alt="" width="16" height="16">Donate</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <h1>The small tool you wish existed? We'll build it.</h1>
+      <p>Tell us about the app, plugin or extension you need. If it isn't too complex, we design it, code it and give it to you for free.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="#request">Request a tool</a>
+        <a class="btn btn-ghost" href="https://github.com/x-helpers/requested-items/issues">See what others asked for</a>
+      </div>
+    </div>
+
+    <div class="pegboard">
+      <a class="tag tag-built" href="https://github.com/x-helpers/x-translator">
+        <img src="assets/x-translator.svg" alt="" width="52" height="52">
+        <strong>x-translator</strong>
+        <span>Translates what you type, in any text field.</span>
+        <em>Built and free</em>
+      </a>
+      <a class="tag tag-empty" href="#request">
+        <svg viewBox="0 0 52 52" width="52" height="52" aria-hidden="true"><path d="M26 14v24M14 26h24" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+        <strong>Your tool</strong>
+        <span>This hook is empty. What should hang here?</span>
+        <em>Waiting for you</em>
+      </a>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <h2>From your idea to a working tool</h2>
+    <ol>
+      <li><h3>You describe it</h3><p>Say what it should do and where you'd use it. Plain words are perfect, in any language.</p></li>
+      <li><h3>We answer</h3><p>We reply on your request, ask what we need to know, and tell you honestly if it's too big for us.</p></li>
+      <li><h3>We build and share it</h3><p>You get the finished tool for free. So does everyone else who was missing it.</p></li>
+    </ol>
+  </section>
+
+  <section class="fit">
+    <div>
+      <h2>What can you ask for?</h2>
+      <p>Anything small and useful, in any field and for any software. We are a team that builds with AI and without it, whichever suits the job.</p>
+    </div>
+    <ul>
+      <li><strong>Browser extensions</strong>“Add a word counter to every text box.”</li>
+      <li><strong>Plugins</strong>“Rename my Figma layers by a pattern.”</li>
+      <li><strong>Small apps</strong>“Remind me which plant to water today.”</li>
+      <li><strong>Scripts</strong>“Turn a folder of invoices into one spreadsheet.”</li>
+    </ul>
+  </section>
+
+  <section class="request" id="request">
+    <div class="request-intro">
+      <h2>Request your tool</h2>
+      <p>Fill this in and we'll prepare a request on GitHub, where we read and answer every one.</p>
+      <p>The last step happens on GitHub: check the text and press <b>Create</b>. You need a free GitHub account.</p>
+      <p>Requests are public, so leave out passwords and personal details.</p>
+    </div>
+
+    <form id="requestForm" novalidate>
+      <div class="field">
+        <label for="title">Give it a short name</label>
+        <input id="title" name="title" maxlength="100" required placeholder="Word counter for text boxes" aria-describedby="title-error">
+        <p class="error" id="title-error"></p>
+      </div>
+      <div class="pair">
+        <div class="field">
+          <label for="kind">What kind of tool?</label>
+          <select id="kind" name="kind">
+            <option>Not sure yet</option>
+            <option>Browser extension</option>
+            <option>Plugin or add-on</option>
+            <option>Mobile app</option>
+            <option>Desktop app</option>
+            <option>Website or web app</option>
+            <option>Script or automation</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="works_with">Works with <span>(optional)</span></label>
+          <input id="works_with" name="works_with" maxlength="120" placeholder="Chrome, Figma, Excel…">
+        </div>
+      </div>
+      <div class="field">
+        <label for="description">What should it do?</label>
+        <textarea id="description" name="description" rows="6" maxlength="4000" required dir="auto" placeholder="When I write in a form, I'd like to see how many words I've typed…" aria-describedby="description-error"></textarea>
+        <p class="error" id="description-error"></p>
+      </div>
+      <div class="field">
+        <label for="today">How do you handle this today? <span>(optional)</span></label>
+        <textarea id="today" name="today" rows="3" maxlength="1500" dir="auto"></textarea>
+      </div>
+      <button class="btn btn-main" type="submit">Continue on GitHub</button>
+      <div class="after" id="after" role="status" hidden>
+        <p id="afterText"></p>
+        <p><a id="afterLink" target="_blank" rel="noopener">Open GitHub again</a> <button type="button" id="afterCopy">Copy my text</button></p>
+      </div>
+      <noscript><p class="error">The form needs JavaScript. You can also <a href="https://github.com/x-helpers/requested-items/issues/new?template=request.yml">open an issue directly</a>.</p></noscript>
+    </form>
+  </section>
+
+  <section class="donate" id="donate" tabindex="-1">
+    <div class="donate-intro">
+      <h2>Free tools run on coffee</h2>
+      <p>We don't charge for what we build. If one of our tools saved you an hour, a small gift gives us time to build the next one on the list.</p>
+      <div class="gifts">
+        <a class="gift gift-coffee" href="https://buymeacoffee.com/chalist1" target="_blank" rel="noopener"><img src="assets/buymeacoffee.svg" alt="" width="34" height="34"><span>Buy us a coffee</span></a>
+        <a class="gift gift-github" href="https://github.com/sponsors/x-helpers" target="_blank" rel="noopener"><img src="assets/githubsponsors.svg" alt="" width="30" height="30"><span>GitHub Sponsors</span></a>
+      </div>
+    </div>
+
+    <div class="wallet">
+      <h3 id="coins">Send crypto</h3>
+      <div class="coin-tabs" role="tablist" aria-labelledby="coins" id="coinTabs"></div>
+      <div class="coin-panel" role="tabpanel" id="coinPanel" aria-live="polite">
+        <img id="coinQr" width="164" height="164" alt="">
+        <div>
+          <p class="coin-name" id="coinName"></p>
+          <p class="coin-network" id="coinNetwork"></p>
+          <code id="coinAddress"></code>
+          <div class="actions">
+            <button type="button" class="btn btn-dark" id="coinCopy">Copy address</button>
+            <a class="btn btn-metamask" id="coinMetamask" target="_blank" rel="noopener"><img src="assets/metamask.svg" alt="" width="20" height="20">Pay with MetaMask</a>
+          </div>
+        </div>
+      </div>
+      <p class="coin-note">Send each coin only on its own network. Crypto payments can't be reversed.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <p class="footer-line">Got an idea while scrolling?</p>
+    <div class="actions">
+      <a class="btn btn-main" href="#request">Request a tool</a>
+      <a class="btn btn-donate" href="#donate"><img src="assets/githubsponsors.svg" alt="" width="16" height="16">Donate</a>
+    </div>
+  </div>
+  <nav aria-label="Footer">
+    <a href="https://github.com/x-helpers/requested-items#readme">README</a>
+    <a href="https://github.com/x-helpers/requested-items/issues">All requests</a>
+    <a href="https://github.com/x-helpers">x-helpers on GitHub</a>
+  </nav>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

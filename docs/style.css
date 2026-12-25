@@ -1,0 +1,154 @@
+@font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque.woff2") format("woff2"); font-weight: 500 800; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("fonts/instrument-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  --ink: #0d2b35;
+  --ink-soft: #48626b;
+  --board: #0d2b35;
+  --hole: #071b22;
+  --paper: #ffffff;
+  --mist: #e9f0f0;
+  --line: #c9d7d8;
+  --orange: #ff6a2b;
+  --orange-text: #b83c06;
+  --yellow: #ffdd00;
+  --gutter: clamp(16px, 5vw, 72px);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 "Instrument Sans", system-ui, sans-serif; }
+h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
+h1, h2, h3, .wordmark, .footer-line, .coin-name { font-family: "Bricolage Grotesque", system-ui, sans-serif; text-wrap: balance; }
+h1 { font-size: clamp(42px, 5.6vw, 76px); font-weight: 800; line-height: 1; letter-spacing: -0.035em; }
+h2 { font-size: clamp(31px, 3.8vw, 48px); font-weight: 750; line-height: 1.06; letter-spacing: -0.025em; }
+h3 { font-size: 22px; font-weight: 700; line-height: 1.2; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+#donate:focus { outline: none; }
+
+.skip { position: absolute; left: -999px; top: 8px; z-index: 5; padding: 10px 16px; background: #fff; color: var(--ink); }
+.skip:focus { left: 8px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 0 22px; border: 0; border-radius: 10px; font: 600 16px/1 "Instrument Sans", system-ui, sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform 0.15s, background-color 0.15s; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: none; }
+.btn-main { background: var(--orange); color: #1d0b02; }
+.btn-main:hover { background: #ff7f48; }
+.btn-ghost { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.4); color: #fff; }
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.08); }
+.btn-donate { min-height: 42px; padding: 0 17px; background: var(--yellow); color: var(--ink); }
+.btn-dark { background: var(--ink); color: #fff; }
+.btn-metamask { box-shadow: inset 0 0 0 1.5px var(--line); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* The header and hero share one pegboard */
+.top, .hero { background-color: var(--board); background-image: radial-gradient(circle, var(--hole) 3px, transparent 3.6px); background-size: 34px 34px; color: #fff; }
+.top { display: flex; align-items: center; gap: 28px; padding: 20px var(--gutter); }
+.wordmark { margin-right: auto; font-size: 25px; font-weight: 800; letter-spacing: -0.03em; text-decoration: none; }
+.wordmark span { color: var(--orange); }
+.top nav { display: flex; gap: 24px; font-weight: 500; }
+.top nav a, footer nav a { text-decoration: none; }
+.top nav a:hover, footer nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 56px; padding: 56px var(--gutter) 104px; }
+.hero-text { max-width: 680px; }
+.hero-text p { max-width: 34em; margin: 24px 0 32px; font-size: 20px; line-height: 1.5; color: #cfdfe2; }
+
+.pegboard { display: flex; justify-content: center; gap: 30px; padding-top: 30px; }
+.tag { position: relative; display: flex; flex-direction: column; width: 226px; padding: 30px 20px 18px; border-radius: 14px; text-decoration: none; transform-origin: 50% -16px; animation: hang 1.6s cubic-bezier(0.3, 0.7, 0.4, 1) both; }
+/* Hook that holds the tag */
+.tag::before { content: ""; position: absolute; top: -20px; left: 50%; width: 14px; height: 32px; margin-left: -7px; border: 4px solid #a9bcc1; border-bottom-color: transparent; border-radius: 9px; }
+.tag strong { margin-top: 16px; font: 700 21px/1.2 "Bricolage Grotesque", system-ui, sans-serif; }
+.tag span { margin: 6px 0 20px; font-size: 15px; line-height: 1.45; }
+.tag em { margin-top: auto; font-size: 14px; font-style: normal; font-weight: 600; }
+.tag-built { background: #fff; color: var(--ink); box-shadow: 0 18px 30px rgba(0, 0, 0, 0.32); }
+.tag-built span { color: var(--ink-soft); }
+.tag-built em { color: #0b7a55; }
+.tag-empty { margin-top: 44px; border: 2px dashed #7f9aa1; background: rgba(13, 43, 53, 0.86); color: #fff; animation-delay: 0.12s; transition: border-color 0.15s, background-color 0.15s; }
+.tag-empty svg, .tag-empty em { color: var(--orange); }
+.tag-empty span { color: #cfdfe2; }
+.tag-empty:hover { border-color: var(--orange); background: #133a47; }
+@keyframes hang { 0% { transform: rotate(7deg); } 35% { transform: rotate(-4deg); } 65% { transform: rotate(2deg); } 100% { transform: none; } }
+
+.how { padding: 104px var(--gutter) 88px; }
+.how ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 48px; list-style: none; counter-reset: step; }
+.how li { counter-increment: step; padding-top: 22px; border-top: 3px solid var(--ink); }
+.how li::before { content: counter(step); display: block; margin-bottom: 14px; color: var(--orange-text); font: 800 40px/1 "Bricolage Grotesque", system-ui, sans-serif; }
+.how li p { margin-top: 8px; max-width: 32em; color: var(--ink-soft); }
+
+.fit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 56px; padding: 0 var(--gutter) 112px; }
+.fit p { max-width: 30em; margin-top: 18px; color: var(--ink-soft); }
+.fit ul { list-style: none; border-top: 1px solid var(--line); }
+.fit li { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 16px; padding: 17px 0; border-bottom: 1px solid var(--line); }
+
+.request { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 56px; padding: 96px var(--gutter); background: var(--mist); }
+.request-intro p { max-width: 27em; margin-top: 18px; color: var(--ink-soft); }
+form { display: flex; flex-direction: column; gap: 22px; padding: clamp(20px, 3vw, 38px); border-radius: 18px; background: #fff; }
+form > .btn { align-self: flex-start; }
+.field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+label { font-weight: 600; }
+label span { font-weight: 400; color: var(--ink-soft); }
+input, select, textarea { width: 100%; padding: 12px 14px; border: 1.5px solid #8ba1a6; border-radius: 9px; background: #fff; color: var(--ink); font: inherit; }
+textarea { resize: vertical; }
+::placeholder { color: #657b82; opacity: 1; }
+[aria-invalid="true"] { border-color: #c0260b; }
+.error { color: #b3240b; font-size: 15px; }
+.error:empty { display: none; }
+.after { padding: 16px 18px; border-radius: 10px; background: #e1f3ea; }
+.after p + p { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 8px; font-weight: 600; }
+.after button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+
+.donate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: center; gap: 56px; padding: 104px var(--gutter); }
+.donate-intro p { max-width: 28em; margin: 18px 0 30px; color: var(--ink-soft); }
+.gifts { display: flex; flex-direction: column; gap: 12px; max-width: 340px; }
+.gift { display: flex; align-items: center; gap: 16px; padding: 17px 20px; border-radius: 13px; font-size: 19px; font-weight: 700; text-decoration: none; transition: transform 0.15s; }
+.gift:hover { transform: translateY(-3px); }
+.gift-coffee { background: var(--yellow); }
+.gift-github { background: #fbe3ee; }
+.gift img { width: 32px; }
+.gift-github img { filter: invert(34%) sepia(70%) saturate(1900%) hue-rotate(305deg) brightness(88%); }
+.wallet { padding: clamp(20px, 3vw, 34px); border: 1.5px solid var(--line); border-radius: 18px; }
+.coin-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 20px 0; }
+.coin-tabs button { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 13px 4px 11px; border: 1.5px solid transparent; border-radius: 12px; background: var(--mist); color: var(--ink); font: 600 14px/1.2 "Instrument Sans", system-ui, sans-serif; cursor: pointer; }
+.coin-tabs button:hover { border-color: var(--line); }
+.coin-tabs button[aria-selected="true"] { border-color: var(--ink); background: #fff; }
+.coin-panel { display: grid; grid-template-columns: 164px minmax(0, 1fr); align-items: center; gap: 26px; }
+.coin-panel > img { width: 100%; height: auto; border: 1.5px solid var(--line); border-radius: 12px; }
+.coin-name { font-size: 24px; font-weight: 700; line-height: 1.2; }
+.coin-network, .coin-note { color: var(--ink-soft); font-size: 15px; }
+.coin-panel code { display: block; margin: 12px 0 16px; padding: 11px 13px; border-radius: 9px; background: var(--mist); font: 500 14px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; overflow-wrap: anywhere; user-select: all; }
+.coin-note { margin-top: 20px; }
+
+footer { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 40px; padding: 72px var(--gutter); background: var(--board); color: #fff; }
+.footer-line { margin-bottom: 22px; font-size: clamp(27px, 3vw, 38px); font-weight: 750; letter-spacing: -0.02em; line-height: 1.1; }
+footer .btn-donate { min-height: 48px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 12px 26px; color: #cfdfe2; }
+
+@media (max-width: 940px) {
+  .hero, .fit, .request, .donate { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .hero { padding-top: 36px; padding-bottom: 80px; }
+  .how { padding-top: 72px; padding-bottom: 72px; }
+  .how ol { grid-template-columns: minmax(0, 1fr); gap: 30px; margin-top: 34px; }
+  .fit { padding-bottom: 80px; }
+  .request, .donate { padding-top: 72px; padding-bottom: 72px; }
+}
+@media (max-width: 600px) {
+  .top { gap: 16px; }
+  .top nav { display: none; }
+  .hero-text p { font-size: 18px; }
+  .hero .actions .btn { width: 100%; }
+  .pegboard { gap: 14px; }
+  .tag { width: 50%; padding: 28px 14px 14px; }
+  .tag-empty { margin-top: 26px; }
+  .fit li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  form > .btn { align-self: stretch; }
+  .coin-tabs { gap: 5px; }
+  .coin-tabs button { font-size: 12px; }
+  .coin-panel { grid-template-columns: minmax(0, 1fr); }
+  .coin-panel > img { width: 164px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tag { animation: none; } * { transition: none !important; } }
