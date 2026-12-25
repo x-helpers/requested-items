@@ -1,3 +1,5 @@
+<img width="1280" height="640" alt="x-helpers-social-preview" src="https://github.com/user-attachments/assets/1870337e-683c-4ff8-b010-b811498d030f" />
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/logo-dark.png">
   <img src="docs/assets/brand/logo-light.png" alt="x-helpers" width="236">
