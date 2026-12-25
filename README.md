@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/logo-dark.png">
+  <img src="docs/assets/brand/logo-light.png" alt="x-helpers" width="236">
+</picture>
+
 # Tell us what you need. We'll build it for free.
 
 You know that small job you do by hand every day? The button your favorite app is missing? The extension you searched for and never found?
@@ -37,7 +42,7 @@ See a request you'd use too? Add a 👍 to it. It shows us what people need most
 
 ## Already built
 
-- [x-translator](https://github.com/x-helpers/x-translator): translates the text you are typing, inside any text field, in Chrome and Firefox.
+- [x-translator](https://x-helpers.github.io/x-translator/): translates the text you are typing, inside any text field, in Chrome and Firefox. ([code](https://github.com/x-helpers/x-translator))
 
 ## Support us
 

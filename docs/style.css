@@ -46,8 +46,8 @@ a { color: inherit; }
 /* The header and hero share one pegboard */
 .top, .hero { background-color: var(--board); background-image: radial-gradient(circle, var(--hole) 3px, transparent 3.6px); background-size: 34px 34px; color: #fff; }
 .top { display: flex; align-items: center; gap: 28px; padding: 20px var(--gutter); }
-.wordmark { margin-right: auto; font-size: 25px; font-weight: 800; letter-spacing: -0.03em; text-decoration: none; }
-.wordmark span { color: var(--orange); }
+.wordmark { display: flex; align-items: center; gap: 11px; margin-right: auto; font-size: 25px; font-weight: 800; letter-spacing: -0.03em; text-decoration: none; }
+.wordmark img { border-radius: 9px; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.2); }
 .top nav { display: flex; gap: 24px; font-weight: 500; }
 .top nav a, footer nav a { text-decoration: none; }
 .top nav a:hover, footer nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
