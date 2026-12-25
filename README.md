@@ -44,7 +44,7 @@ See a request you'd use too? Add a 👍 to it. It shows us what people need most
 
 ## Already built
 
-- [x-translator](https://x-helpers.github.io/x-translator/): translates the text you are typing, inside any text field, in Chrome and Firefox. ([code](https://github.com/x-helpers/x-translator))
+- [x-helper-translator](https://x-helpers.github.io/x-helper-translator/): translates the text you are typing, inside any text field, in Chrome and Firefox. ([code](https://github.com/x-helpers/x-helper-translator))
 
 ## Support us
 
